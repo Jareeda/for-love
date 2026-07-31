@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Love ❤️</title>
+
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --pink-1: #ffb6c1;
+        --pink-2: #ff69b4;
+        --pink-3: #ff1493;
+        --white: #fffdfd;
+        --rose: #ffeaf2;
+        --text: #fff4f8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: "Playfair Display", serif;
+        background: linear-gradient(135deg, var(--pink-1), var(--pink-2), var(--pink-3));
+        color: var(--white);
+        overflow-x: hidden;
+      }
+
+      .hearts-container {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .heart {
+        position: absolute;
+        bottom: -50px;
+        left: 0;
+        font-size: 1.5rem;
+        opacity: 0.8;
+        animation: floatUp linear infinite;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-120vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        width: min(90vw, 34rem);
+        padding: 2rem 1.5rem;
+        text-align: center;
+      }
+
+      .card {
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 25px 60px rgba(136, 0, 83, 0.22);
+        backdrop-filter: blur(4px);
+        padding: 2rem 1.5rem;
+      }
+
+      .greeting {
+        font-size: 1.5rem;
+        margin: 0 0 1rem;
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 4vw, 2.7rem);
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .message {
+        margin: 0 auto 2rem;
+        max-width: 32rem;
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        line-height: 1.7;
+        color: var(--text);
+        font-style: italic;
+      }
+
+      .question {
+        margin: 0 0 2rem;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+        position: relative;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 9999px;
+        padding: 0.9rem 1.8rem;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px) scale(1.03);
+      }
+
+      .btn-primary {
+        background: #ff1493;
+        color: white;
+        box-shadow: 0 12px 25px rgba(255, 20, 147, 0.4);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: #ff5ca8;
+        box-shadow: 0 12px 25px rgba(255, 255, 255, 0.25);
+      }
+
+      .no-btn {
+        position: relative;
+      }
+
+      .no-btn.floating {
+        position: fixed;
+        z-index: 30;
+        left: 0;
+        top: 0;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .success {
+        padding: 1rem 0;
+      }
+
+      .success-icon {
+        font-size: 3rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .success-title {
+        margin-bottom: 1rem;
+      }
+
+      .success-message {
+        margin: 0;
+        font-size: clamp(1.15rem, 2vw, 1.45rem);
+        line-height: 1.7;
+        color: var(--text);
+        font-style: italic;
+      }
+
+      @media (max-width: 520px) {
+        .actions {
+          gap: 0.75rem;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="hearts-container" aria-hidden="true"></div>
+
+    <main>
+      <div id="main-content" class="card pulse">
+        <p class="greeting">💕</p>
+        <h1>Happy Girlfriend's Day, My Love🥺💗</h1>
+        <p class="message">
+          My relationship with you feels like heaven wrapped in warmth. You are my peace,
+          my joy, my everything. Every moment with you makes my heart fuller than the last.
+        </p>
+        <h2 class="question">Will you be mine forever? 💍</h2>
+
+        <div class="actions">
+          <button id="yes-btn" class="btn btn-primary" type="button">Yes 💖</button>
+          <button id="no-btn" class="btn btn-secondary no-btn" type="button">No 😢</button>
+        </div>
+      </div>
+
+      <div id="success" class="card hidden success" aria-live="polite">
+        <div class="success-icon">💖✨💖</div>
+        <h1 class="success-title">I knew you'd say yes! 🥹💖</h1>
+        <p class="success-message">
+          You make my world beautiful, Ife. Here's to forever with you.
+          I love you more than words could ever say. 💕
+        </p>
+      </div>
+    </main>
+
+    <script>
+      const container = document.querySelector(".hearts-container");
+      const hearts = ["❤️", "💕", "💗", "💖", "💓", "🩷"];
+      const noBtn = document.getElementById("no-btn");
+      const yesBtn = document.getElementById("yes-btn");
+      const mainContent = document.getElementById("main-content");
+      const success = document.getElementById("success");
+
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.animationDuration = `${4 + Math.random() * 6}s`;
+        heart.style.animationDelay = `${Math.random() * 8}s`;
+        heart.style.fontSize = `${1 + Math.random() * 1.5}rem`;
+        container.appendChild(heart);
+      }
+
+      function moveNoButton() {
+        const buttonWidth = noBtn.offsetWidth || 120;
+        const buttonHeight = noBtn.offsetHeight || 52;
+
+        const maxX = Math.max(window.innerWidth - buttonWidth - 20, 0);
+        const maxY = Math.max(window.innerHeight - buttonHeight - 20, 0);
+
+        const left = Math.random() * maxX;
+        const top = Math.random() * maxY;
+
+        noBtn.classList.add("floating");
+        noBtn.style.left = `${left}px`;
+        noBtn.style.top = `${top}px`;
+      }
+
+      function sayYes() {
+        mainContent.classList.add("hidden");
+        success.classList.remove("hidden");
+        noBtn.style.display = "none";
+      }
+
+      yesBtn.addEventListener("click", sayYes);
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener("click", moveNoButton);
+    </script>
+  </body>
+</html>
